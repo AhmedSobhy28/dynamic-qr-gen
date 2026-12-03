@@ -34,7 +34,7 @@ export default function Manage({ params }: { params: Promise<{ code: string }> }
     setInfo((i) => (i ? { ...i, url: j.url } : i)); setDest(j.url); setMsg("Saved. The same printed QR now opens the new link.");
   };
   const del = async () => {
-    if (!confirm("Delete this dynamic QR? The printed code will stop working.")) return;
+    if (!confirm("Delete this changeable QR? The printed code will stop working.")) return;
     const r = await call("DELETE");
     if (r.ok) { setDeleted(true); setInfo(null); setMsg("Deleted."); } else setMsg("Failed to delete.");
   };
@@ -43,7 +43,7 @@ export default function Manage({ params }: { params: Promise<{ code: string }> }
     <main className="min-h-screen flex items-center justify-center p-4" style={{ color: "var(--text-primary)" }}>
       <div className="w-full max-w-lg p-6 md:p-8 rounded-2xl border space-y-5" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
         <a href="/" className="text-sm" style={{ color: "var(--accent)" }}>&larr; Back to generator</a>
-        <h1 className="text-2xl font-bold">Manage dynamic QR <span className="font-mono text-base" style={{ color: "var(--text-muted)" }}>{code}</span></h1>
+        <h1 className="text-2xl font-bold">Manage changeable QR <span className="font-mono text-base" style={{ color: "var(--text-muted)" }}>{code}</span></h1>
         {info && !deleted && (
           <>
             <div className="grid grid-cols-2 gap-3 text-sm">
