@@ -46,7 +46,7 @@ export default function QRGeneratorPro() {
   const [vcardJob, setVcardJob] = useState("");
 
   // Appearance Settings
-  const [fgColor, setFgColor] = useState("#0F172A");
+  const [fgColor, setFgColor] = useState("#0E7490");
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [logo, setLogo] = useState<string | null>(null);
   const [qrStyle, setQrStyle] = useState<DotType>("square");
@@ -102,18 +102,18 @@ export default function QRGeneratorPro() {
 
   // Cohesive Palettes
   const presetFgColors = [
-    { name: "Near black", hex: "#0F172A" },
-    { name: "Blue", hex: "#2F5BEA" },
-    { name: "Deep teal", hex: "#0F766E" },
-    { name: "Burgundy", hex: "#9F1239" },
-    { name: "Deep green", hex: "#15803D" }
+    { name: "Cyan", hex: "#0E7490" },
+    { name: "Teal", hex: "#0D9488" },
+    { name: "Pink", hex: "#DB2777" },
+    { name: "Emerald", hex: "#059669" },
+    { name: "Orange", hex: "#EA580C" }
   ];
   const presetBgColors = [
-    { name: "White", hex: "#FFFFFF" },
-    { name: "Soft blue", hex: "#EEF3FF" },
-    { name: "Soft teal", hex: "#EAF8F5" },
-    { name: "Soft rose", hex: "#FDEFF2" },
-    { name: "Light gray", hex: "#F1F5F9" }
+    { name: "Pure White", hex: "#FFFFFF" },
+    { name: "Soft Cyan", hex: "#ECFEFF" },
+    { name: "Soft Emerald", hex: "#ECFDF5" },
+    { name: "Soft Pink", hex: "#FDF2F8" },
+    { name: "Deep Navy", hex: "#0F172A" }
   ];
   
   // States & Refs
