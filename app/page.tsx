@@ -46,7 +46,7 @@ export default function QRGeneratorPro() {
   const [vcardJob, setVcardJob] = useState("");
 
   // Appearance Settings
-  const [fgColor, setFgColor] = useState("#0E7490");
+  const [fgColor, setFgColor] = useState("#0F172A");
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [logo, setLogo] = useState<string | null>(null);
   const [qrStyle, setQrStyle] = useState<DotType>("square");
@@ -102,18 +102,18 @@ export default function QRGeneratorPro() {
 
   // Cohesive Palettes
   const presetFgColors = [
-    { name: "Cyan", hex: "#0E7490" },
-    { name: "Teal", hex: "#0D9488" },
-    { name: "Pink", hex: "#DB2777" },
-    { name: "Emerald", hex: "#059669" },
-    { name: "Orange", hex: "#EA580C" }
+    { name: "Near black", hex: "#0F172A" },
+    { name: "Blue", hex: "#2F5BEA" },
+    { name: "Deep teal", hex: "#0F766E" },
+    { name: "Burgundy", hex: "#9F1239" },
+    { name: "Deep green", hex: "#15803D" }
   ];
   const presetBgColors = [
-    { name: "Pure White", hex: "#FFFFFF" },
-    { name: "Soft Cyan", hex: "#ECFEFF" },
-    { name: "Soft Emerald", hex: "#ECFDF5" },
-    { name: "Soft Pink", hex: "#FDF2F8" },
-    { name: "Deep Navy", hex: "#0F172A" }
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Soft blue", hex: "#EEF3FF" },
+    { name: "Soft teal", hex: "#EAF8F5" },
+    { name: "Soft rose", hex: "#FDEFF2" },
+    { name: "Light gray", hex: "#F1F5F9" }
   ];
   
   // States & Refs
@@ -314,11 +314,12 @@ export default function QRGeneratorPro() {
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-4 uppercase tracking-wider border backdrop-blur-md" style={{ background: "var(--accent-soft)", borderColor: "var(--accent-border)", color: "var(--accent)" }}>
-                <Scan className="w-3.5 h-3.5" /> Advanced QR Engine
+                <Scan className="w-3.5 h-3.5" /> Free QR Generator
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-2 font-display tracking-tight" style={{ color: "var(--text-primary)" }}>
                 Create <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(90deg, var(--accent-strong), var(--accent))" }}>Dynamic</span> QR Codes.
               </h1>
+              <p className="text-base md:text-lg mt-3 max-w-xl" style={{ color: "var(--text-muted)" }}>Make QR codes for links, Wi-Fi, email and contacts. Make one changeable so you never reprint.</p>
             </div>
 
             {/* Content Tabs */}
@@ -658,7 +659,7 @@ export default function QRGeneratorPro() {
                 </div>
                 
                 <p className="text-[10px] mt-5 flex items-center justify-center gap-1.5 w-full" style={{ color: "var(--text-muted)" }}>
-                  <Scan className="w-3 h-3" /> No visitor tracking. Normal QR codes are made in your browser; dynamic ones store only the link and a total scan count.
+                  <Scan className="w-3 h-3" /> No visitor tracking. Normal QR codes are made in your browser; changeable ones store only the link and a total scan count.
                 </p>
               </div>
             </div>
