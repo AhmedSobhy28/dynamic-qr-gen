@@ -3,53 +3,53 @@
 /* ---------------------------------------------------------------
    Theme tokens. :root = light mode, .dark overrides = dark mode.
    Toggled at runtime via a "dark" class on <html> (see page.tsx).
-   One indigo-blue accent, flat cards, no glow.
+   Accent is cyan/teal on purpose — no indigo/violet anywhere.
    --------------------------------------------------------------- */
 :root {
-  --page-bg-1: #f6f8fc;
-  --page-bg-2: #f6f8fc;
-  --panel: #ffffff;
-  --panel-strong: #ffffff;
-  --panel-border: #e3e8f2;
-  --panel-border-strong: #c9d3e6;
-  --input-bg: #ffffff;
+  --page-bg-1: #eef3f8;
+  --page-bg-2: #e2e9f1;
+  --panel: rgba(255, 255, 255, 0.55);
+  --panel-strong: rgba(255, 255, 255, 0.78);
+  --panel-border: rgba(15, 23, 42, 0.10);
+  --panel-border-strong: rgba(15, 23, 42, 0.20);
+  --input-bg: rgba(255, 255, 255, 0.55);
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --text-faint: #64748b;
-  --accent: #2f5bea;
-  --accent-strong: #2548c9;
+  --text-faint: #94a3b8;
+  --accent: #0e7490;
+  --accent-strong: #0891b2;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(47, 91, 234, 0.08);
-  --accent-border: rgba(47, 91, 234, 0.30);
-  --accent-glow: rgba(47, 91, 234, 0);
-  --blob-1: rgba(47, 91, 234, 0.05);
-  --blob-2: rgba(47, 91, 234, 0.03);
+  --accent-soft: rgba(14, 116, 144, 0.10);
+  --accent-border: rgba(14, 116, 144, 0.28);
+  --accent-glow: rgba(14, 116, 144, 0.22);
+  --blob-1: rgba(56, 189, 248, 0.30);
+  --blob-2: rgba(45, 212, 191, 0.28);
 
   --background: var(--page-bg-1);
   --foreground: var(--text-primary);
 }
 
 .dark {
-  --page-bg-1: #0b1020;
-  --page-bg-2: #0b1020;
-  --panel: #121a2e;
-  --panel-strong: #18223a;
-  --panel-border: #243049;
-  --panel-border-strong: #33415f;
-  --input-bg: #0e1527;
-  --text-primary: #f8fafc;
+  --page-bg-1: #05080f;
+  --page-bg-2: #0a1220;
+  --panel: rgba(13, 20, 32, 0.45);
+  --panel-strong: rgba(17, 24, 39, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-strong: rgba(255, 255, 255, 0.18);
+  --input-bg: rgba(3, 7, 15, 0.55);
+  --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --text-faint: #7c8ba3;
-  --accent: #5b86ff;
-  --accent-strong: #7c9dff;
-  --accent-contrast: #0b1020;
-  --accent-soft: rgba(91, 134, 255, 0.12);
-  --accent-border: rgba(91, 134, 255, 0.35);
-  --accent-glow: rgba(91, 134, 255, 0);
-  --blob-1: rgba(91, 134, 255, 0.06);
-  --blob-2: rgba(91, 134, 255, 0.04);
+  --text-faint: #64748b;
+  --accent: #22d3ee;
+  --accent-strong: #67e8f9;
+  --accent-contrast: #04141a;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.30);
+  --accent-glow: rgba(34, 211, 238, 0.28);
+  --blob-1: rgba(34, 211, 238, 0.16);
+  --blob-2: rgba(20, 184, 166, 0.14);
 
   --background: var(--page-bg-1);
   --foreground: var(--text-primary);
