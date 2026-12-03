@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import QRCodeStyling, { DotType, CornerSquareType, CornerDotType } from "qr-code-styling";
+import DynamicPanel, { Dyn } from "./components/DynamicPanel";
 import { Download, Link2, Scan, Palette, Image as ImageIcon, Wifi, Mail, CheckCircle2, LayoutTemplate, History, AlertCircle, RotateCcw, User, FileCode, QrCode, Trash2, Copy, Check, ArrowUpDown, Plus, ArrowLeft, Sun, Moon } from "lucide-react";
 
 // --- Helper Functions for WCAG Contrast Calculation ---
@@ -30,6 +31,7 @@ const calculateContrast = (hex1: string, hex2: string) => {
 export default function QRGeneratorPro() {
   // Tabs & Data
   const [activeTab, setActiveTab] = useState("url");
+  const [dyn, setDyn] = useState<Dyn>(null);
   const [url, setUrl] = useState("");
   const [wifiSsid, setWifiSsid] = useState("");
   const [wifiPassword, setWifiPassword] = useState("");
@@ -147,7 +149,7 @@ export default function QRGeneratorPro() {
   }, [activeTab, url, wifiSsid, emailTo, vcardFName, vcardPhone]);
 
   const getQRValue = () => {
-    if (activeTab === "url") return url || "https://example.com";
+    if (activeTab === "url") return dyn && dyn.forUrl === url ? dyn.shortUrl : (url || "https://example.com");
     if (activeTab === "wifi") return `WIFI:T:${wifiEncryption};S:${wifiSsid};P:${wifiPassword};H:false;;`;
     if (activeTab === "email") return `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
     if (activeTab === "vcard") {
@@ -207,7 +209,7 @@ export default function QRGeneratorPro() {
     }, 400);
 
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
-  }, [url, wifiSsid, wifiPassword, wifiEncryption, emailTo, emailSubject, emailBody, vcardFName, vcardLName, vcardPhone, vcardCompany, vcardJob, activeTab, fgColor, bgColor, logo, qrStyle, validationError]);
+  }, [url, wifiSsid, wifiPassword, wifiEncryption, emailTo, emailSubject, emailBody, vcardFName, vcardLName, vcardPhone, vcardCompany, vcardJob, activeTab, fgColor, bgColor, logo, qrStyle, validationError, dyn]);
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -320,7 +322,7 @@ export default function QRGeneratorPro() {
             </div>
 
             {/* Content Tabs */}
-            <div className="rounded-xl p-1.5 border backdrop-blur-xl inline-flex w-full md:w-fit overflow-x-auto" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
+            <div className="rounded-xl p-1.5 border backdrop-blur-xl inline-flex w-full md:w-fit" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
               {[
                 { id: 'url', icon: Link2, label: 'Link' },
                 { id: 'wifi', icon: Wifi, label: 'Wi-Fi' },
@@ -330,7 +332,7 @@ export default function QRGeneratorPro() {
                 <button 
                   key={tab.id}
                   onClick={() => { setActiveTab(tab.id); setLogo(null); }}
-                  className="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap active:scale-95"
+                  className="flex-1 md:flex-none flex items-center justify-center gap-1.5 md:gap-2 px-2 md:px-5 py-2.5 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap active:scale-95"
                   style={activeTab === tab.id
                     ? { background: "var(--panel-strong)", color: "var(--text-primary)", boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }
                     : { color: "var(--text-muted)" }
@@ -347,6 +349,7 @@ export default function QRGeneratorPro() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium transition-colors" style={{ color: "var(--text-muted)" }}>Target URL</label>
                   <input type="text" value={url} onChange={(e) => setUrl(e.target.value)} className={`input-glass w-full rounded-xl px-4 py-3 transition-all duration-300 ${validationError && url ? 'border-red-500/50' : ''}`} placeholder="https://example.com" />
+                  <DynamicPanel url={url} valid={!validationError} dyn={dyn} setDyn={setDyn} />
                 </div>
               )}
               {activeTab === "wifi" && (
@@ -655,7 +658,7 @@ export default function QRGeneratorPro() {
                 </div>
                 
                 <p className="text-[10px] mt-5 flex items-center justify-center gap-1.5 w-full" style={{ color: "var(--text-muted)" }}>
-                  <Scan className="w-3 h-3" /> No tracking. Runs 100% locally.
+                  <Scan className="w-3 h-3" /> No visitor tracking. Normal QR codes are made in your browser; dynamic ones store only the link and a total scan count.
                 </p>
               </div>
             </div>
