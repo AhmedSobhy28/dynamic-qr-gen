@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dynamic QR Generator
 
-## Getting Started
+Create styled QR codes for links, Wi-Fi, email and contact cards, and turn a link into a **dynamic QR**: the code holds a short redirect link, so you can change where it points later without reprinting it.
 
-First, run the development server:
+**Live:** https://dynamic-qr-gen-zeta.vercel.app/
+
+| Desktop | Phone |
+| --- | --- |
+| ![Desktop](docs/desktop.svg) | ![Phone](docs/phone.svg) |
+
+## Features
+
+- Link, Wi-Fi, Email and vCard QR codes
+- Colors, dot styles, logo in the middle, light and dark theme
+- WCAG contrast check so the code stays scannable
+- PNG and SVG download, history kept in your browser
+- **Dynamic links:** `/r/<code>` redirects to your destination
+  - edit or delete the destination later from a private edit link
+  - total scan count (a number only)
+
+## What is stored
+
+Normal QR codes are made in your browser and nothing is sent anywhere. Dynamic QR codes store, in a free Upstash Redis database: the code, the destination link, an optional title, the creation time, a scan counter and a hash of your edit key. Nothing about who scans (no IP, device or location). A short-lived hashed counter (about one minute) is used for rate limiting.
+
+Safety limits: only `http` and `https` destinations, no links back to this site, creation and management are rate limited. Anyone who has your private edit link can change or delete that QR, so keep it safe. If you lose it, the QR keeps working but cannot be edited.
+
+## Run it yourself
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Normal QR codes work with no setup. For dynamic links, create a free Upstash Redis database and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`). Without them the dynamic panel shows a clear error.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js (App Router), React, Tailwind CSS, qr-code-styling, lucide-react.
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
