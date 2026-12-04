@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "lucide-react": "^1.34.0",
-    "next": "16.3.3",
+    "next": "16.5.0",
     "qr-code-styling": "^1.9.2",
     "qrcode.react": "^4.2.0",
     "react": "19.2.8",
@@ -23,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "^16.3.3",
     "prisma": "^8.0.0-rc.10",
     "tailwindcss": "^4",
     "typescript": "^5"
