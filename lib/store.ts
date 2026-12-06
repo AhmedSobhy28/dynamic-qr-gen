@@ -36,8 +36,52 @@ export function keyMatches(key: string, hash: string) {
 }
 export const isCode = (c: string) => /^[a-z2-9]{8}$/.test(c);
 
+// A destination has to be a public site. Loopback, private, link-local and
+// CGNAT addresses are refused so a changeable QR can never be aimed at an
+// internal host (a router page, a NAS, a cloud metadata endpoint).
+const BLOCKED_SUFFIX =
+  /(^|\.)(localhost|local|localdomain|internal|intranet|corp|home|lan|home\.arpa|invalid|test|example)$/i;
+
+const BLOCKED_CIDRS: [string, number][] = [
+  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8],
+  ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24],
+  ['192.88.99.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24],
+  ['203.0.113.0', 24], ['224.0.0.0', 3],
+];
+
+const ipToInt = (ip: string) => ip.split('.').reduce((n, part) => ((n << 8) | Number(part)) >>> 0, 0);
+
+const inCidr = (ip: number, base: string, bits: number) => {
+  const mask = bits === 0 ? 0 : (~0 << (32 - bits)) >>> 0;
+  return ((ip & mask) >>> 0) === ((ipToInt(base) & mask) >>> 0);
+};
+
+export function isPrivateHost(rawHost: string) {
+  // Trailing dots and surrounding brackets are normalised first: "localhost."
+  // resolves exactly like "localhost".
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (host.includes(':')) return true; // every IPv6 literal
+  if (BLOCKED_SUFFIX.test(host)) return true;
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    const ip = ipToInt(host);
+    return BLOCKED_CIDRS.some(([base, bits]) => inCidr(ip, base, bits));
+  }
+  return false;
+}
+
+// Hosts that belong to this app itself. Extra names (the Vercel aliases and a
+// custom domain) can be listed in SELF_HOSTS, comma separated.
+export function selfHostSet(requestHost: string) {
+  const names = (process.env.SELF_HOSTS || '')
+    .split(',')
+    .map((name) => name.trim().toLowerCase().replace(/\.+$/, ''))
+    .filter(Boolean);
+  names.push(requestHost.toLowerCase().replace(/\.+$/, ''));
+  return new Set(names);
+}
+
 // Only http(s) destinations, never pointing back at this app.
-export function cleanDestination(raw: unknown, selfHost: string): string | null {
+export function cleanDestination(raw: unknown, selfHost: string | Set<string>): string | null {
   if (typeof raw !== "string") return null;
   let v = raw.trim();
   if (v.length === 0 || v.length > 2000) return null;
@@ -46,9 +90,21 @@ export function cleanDestination(raw: unknown, selfHost: string): string | null 
     const u = new URL(v);
     if (u.protocol !== "http:" && u.protocol !== "https:") return null;
     if (u.username || u.password) return null;
-    if (!u.hostname.includes(".")) return null;
-    if (u.host.toLowerCase() === selfHost.toLowerCase()) return null;
-    return u.toString();
+    // Only the web ports: a short link is not a port scanner.
+    if (u.port && u.port !== "80" && u.port !== "443") return null;
+
+    // Canonicalise before checking, so "localhost." cannot slip past.
+    const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
+    if (!host.includes(".")) return null;
+    u.hostname = host;
+
+    if (isPrivateHost(host)) return null;
+
+    const selfHosts = typeof selfHost === "string" ? selfHostSet(selfHost) : selfHost;
+    if (selfHosts.has(host)) return null;
+
+    const out = u.toString();
+    return out.length <= 2048 ? out : null;
   } catch {
     return null;
   }

@@ -22,7 +22,9 @@ Create styled QR codes for links, Wi-Fi, email and contact cards, and make a lin
 
 Normal QR codes are made in your browser and nothing is sent anywhere. Changeable QR codes store, in a free Upstash Redis database: the code, the destination link, an optional title, the creation time, a scan counter and a hash of your edit key. Nothing about who scans (no IP, device or location). A short-lived hashed counter (about one minute) is used for rate limiting.
 
-Safety limits: only `http` and `https` destinations, no links back to this site, creation and management are rate limited. Anyone who has your private edit link can change or delete that QR, so keep it safe. If you lose it, the QR keeps working but cannot be edited.
+Safety limits: only `http` and `https` destinations on ports 80 and 443, no links back to this site, creation and management are rate limited, and loopback, private, link-local and CGNAT addresses are refused. The destination is checked again on every redirect, so links saved before a rule change follow the current rule.
+
+Not built yet: a reputation check on destinations and an abuse report / takedown path. Any anonymous short-link service can be used to point at a phishing page, and this one has no way to disable a reported link yet. Do not use it for anything you would not publish. Anyone who has your private edit link can change or delete that QR, so keep it safe. If you lose it, the QR keeps working but cannot be edited.
 
 ## Run it yourself
 
