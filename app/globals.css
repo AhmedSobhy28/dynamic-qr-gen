@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------
-   Theme tokens. :root = light mode, .dark overrides = dark mode.
-   Toggled at runtime via a "dark" class on <html> (see page.tsx).
-   Accent is cyan/teal on purpose — no indigo/violet anywhere.
-   --------------------------------------------------------------- */
+/* Theme tokens: :root is light mode, .dark overrides it. The accent is cyan/teal. */
 :root {
   --page-bg-1: #eef3f8;
   --page-bg-2: #e2e9f1;
@@ -119,7 +115,7 @@ body {
   color: var(--accent-contrast) !important;
 }
 
-/* Footer link — mirrors the PNG export button's gradient-fill hover for visual consistency */
+/* Same gradient-fill hover as the PNG export button */
 .footer-link {
   isolation: isolate;
 }
@@ -140,14 +136,7 @@ body {
   transform: translateX(120%);
 }
 
-/* ---------------------------------------------------------------
-   Theme toggle transition. The incoming theme is revealed as a
-   circle that expands outward from the point the toggle button
-   was clicked, so it visibly "floods" out from the button.
-   Driven by the View Transitions API — toggleTheme() in page.tsx
-   sets --theme-toggle-x / -y / -r before calling
-   document.startViewTransition().
-   --------------------------------------------------------------- */
+/* Theme switch: the new theme expands as a circle from the toggle button (View Transitions API, see toggleTheme in page.tsx). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
