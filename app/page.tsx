@@ -31,7 +31,7 @@ const calculateContrast = (hex1: string, hex2: string) => {
 };
 
 export default function QRGeneratorPro() {
-  // Tabs & Data
+
   const [activeTab, setActiveTab] = useState("url");
   const [dyn, setDyn] = useState<Dyn>(null);
   const [url, setUrl] = useState("");
@@ -117,7 +117,7 @@ export default function QRGeneratorPro() {
     { name: "Deep Navy", hex: "#0F172A" }
   ];
   
-  // States & Refs
+
   const [downloadState, setDownloadState] = useState<"idle" | "png" | "svg">("idle");
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -292,13 +292,11 @@ export default function QRGeneratorPro() {
         ::selection { background: var(--accent-soft); color: var(--accent); }
       `}</style>
 
-      {/* Ambient background blobs — sit behind the glass panels so their blur has something to catch */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full blur-[120px]" style={{ background: "var(--blob-1)" }} />
         <div className="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full blur-[120px]" style={{ background: "var(--blob-2)" }} />
       </div>
 
-      {/* Theme Toggle */}
       <button
         onClick={toggleTheme}
         title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -311,7 +309,6 @@ export default function QRGeneratorPro() {
       <div className="min-h-screen text-[var(--text-secondary)] flex justify-center p-4 md:p-8 font-body transition-colors duration-300">
         <div className="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          {/* Left Side: Controls */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-4 uppercase tracking-wider border backdrop-blur-md" style={{ background: "var(--accent-soft)", borderColor: "var(--accent-border)", color: "var(--accent)" }}>
@@ -323,7 +320,6 @@ export default function QRGeneratorPro() {
               <p className="text-base md:text-lg mt-3 max-w-xl" style={{ color: "var(--text-muted)" }}>Make QR codes for links, Wi-Fi, email and contacts. Make one changeable so you never reprint.</p>
             </div>
 
-            {/* Content Tabs */}
             <div className="rounded-xl p-1.5 border backdrop-blur-xl inline-flex w-full md:w-fit" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
               {[
                 { id: 'url', icon: Link2, label: 'Link' },
@@ -345,7 +341,6 @@ export default function QRGeneratorPro() {
               ))}
             </div>
 
-            {/* Inputs Section */}
             <div className="p-6 md:p-8 rounded-2xl border backdrop-blur-xl shadow-xl relative transition-all" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
               {activeTab === "url" && (
                 <div className="space-y-2">
@@ -424,14 +419,12 @@ export default function QRGeneratorPro() {
               )}
             </div>
 
-            {/* Design & Branding Settings */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               
               <div className="p-6 rounded-2xl border backdrop-blur-xl shadow-xl transition-all duration-300" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
                 <h3 className="flex items-center gap-2 text-[15px] font-semibold mb-6" style={{ color: "var(--text-primary)" }}><Palette className="w-4 h-4" style={{ color: "var(--accent)" }} /> Brand Colors</h3>
                 
                 <div className="flex flex-col">
-                  {/* Foreground Section */}
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Foreground</span>
@@ -473,7 +466,6 @@ export default function QRGeneratorPro() {
                     </button>
                   </div>
 
-                  {/* Background Section */}
                   <div className="mt-4">
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Background</span>
@@ -502,7 +494,6 @@ export default function QRGeneratorPro() {
                     </div>
                   </div>
 
-                  {/* Contrast Warning */}
                   {contrastRatio < 3 && (
                     <div className="flex items-start gap-1.5 mt-5 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[11px] leading-tight animate-in fade-in">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -539,7 +530,6 @@ export default function QRGeneratorPro() {
               </div>
             </div>
 
-            {/* History Section */}
             {history.length > 0 && (
               <div className="mt-2 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <h3 className="flex items-center gap-2 text-sm font-semibold mb-3" style={{ color: "var(--text-muted)" }}><History className="w-4 h-4" /> Recent Generations</h3>
@@ -565,7 +555,6 @@ export default function QRGeneratorPro() {
                         </div>
                       </div>
 
-                      {/* Hover Actions */}
                       <div className="history-actions absolute right-0 inset-y-0 flex items-center gap-0.5 pl-8 pr-2 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
                         <button onClick={() => copyToClipboard(item.id, item.rawData)} className="p-1.5 rounded-md transition-all active:scale-90 hover:bg-[var(--panel-border-strong)] hover:text-[var(--text-primary)]" style={{ color: "var(--text-muted)" }} title="Copy Data">
                           {copiedId === item.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -584,7 +573,6 @@ export default function QRGeneratorPro() {
             )}
           </div>
 
-          {/* Right Side: Sticky Live Preview */}
           <div className="lg:col-span-5 lg:sticky lg:top-8 w-full">
             <div className="preview-panel rounded-3xl border p-8 flex flex-col items-center justify-center shadow-2xl relative overflow-hidden min-h-[500px] backdrop-blur-2xl transition-all duration-500" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 blur-[100px] rounded-full pointer-events-none" style={{ background: "var(--accent-soft)" }}></div>
@@ -595,24 +583,19 @@ export default function QRGeneratorPro() {
                   Live Preview
                 </span>
                 
-                {/* Visual States */}
                 <div className="relative w-[280px] h-[280px]">
-                  {/* Empty State */}
                   <div className={`absolute inset-0 flex flex-col items-center justify-center border-2 border-dashed rounded-2xl transition-all duration-500 ${isEmptyState ? 'opacity-100 z-10' : 'opacity-0 scale-95 pointer-events-none z-0'}`} style={{ borderColor: "var(--panel-border-strong)", background: "var(--input-bg)" }}>
                     <QrCode className="w-12 h-12 mb-3" style={{ color: "var(--text-faint)" }} />
                     <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>Enter data to generate</p>
                   </div>
 
-                  {/* Loading State */}
                   <div className={`absolute inset-0 rounded-2xl skeleton-pulse transition-all duration-300 ${isGenerating && !isEmptyState ? 'opacity-100 z-20' : 'opacity-0 pointer-events-none z-0'}`}></div>
                   
-                  {/* Actual QR Canvas */}
                   <div className={`absolute inset-0 p-4 rounded-2xl shadow-xl bg-white transition-all duration-500 ${!isEmptyState && !isGenerating ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 pointer-events-none z-0'}`}>
                     <div ref={qrRef} className="w-full h-full flex items-center justify-center" />
                   </div>
                 </div>
 
-                {/* Export Buttons */}
                 <div className="mt-8 w-full max-w-[280px] grid grid-cols-2 gap-3">
                   <button
                     onClick={() => downloadQR("png")}
@@ -666,7 +649,6 @@ export default function QRGeneratorPro() {
             </div>
           </div>
 
-          {/* --- TERMINAL FOOTER --- */}
           <div className="col-span-1 lg:col-span-12 flex flex-col items-center justify-center mt-12 pt-10 border-t" style={{ borderColor: "var(--panel-border)" }}>
             <a 
               href="https://ahmedsobhy28.github.io/portfolio/"
