@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState, use } from "react";
 
 type Info = { code: string; url: string; title: string; created: number; scans: number };
@@ -42,7 +43,7 @@ export default function Manage({ params }: { params: Promise<{ code: string }> }
   return (
     <main className="min-h-screen flex items-center justify-center p-4" style={{ color: "var(--text-primary)" }}>
       <div className="w-full max-w-lg p-6 md:p-8 rounded-2xl border space-y-5" style={{ background: "var(--panel)", borderColor: "var(--panel-border)" }}>
-        <a href="/" className="text-sm" style={{ color: "var(--accent)" }}>&larr; Back to generator</a>
+        <Link href="/" className="text-sm" style={{ color: "var(--accent)" }}>&larr; Back to generator</Link>
         <h1 className="text-2xl font-bold">Manage changeable QR <span className="font-mono text-base" style={{ color: "var(--text-muted)" }}>{code}</span></h1>
         {info && !deleted && (
           <>

@@ -5,7 +5,9 @@ import QRCodeStyling, { DotType, CornerSquareType, CornerDotType } from "qr-code
 import DynamicPanel, { Dyn } from "./components/DynamicPanel";
 import { Download, Link2, Scan, Palette, Image as ImageIcon, Wifi, Mail, CheckCircle2, LayoutTemplate, History, AlertCircle, RotateCcw, User, FileCode, QrCode, Trash2, Copy, Check, ArrowUpDown, Plus, ArrowLeft, Sun, Moon } from "lucide-react";
 
-// --- Helper Functions for WCAG Contrast Calculation ---
+type HistoryItem = { id: number; tab: string; title: string; image: string | null; date: string; rawData: string };
+
+// WCAG contrast helpers
 const getRGB = (c: string) => {
   let hex = c.replace('#', '');
   if (hex.length === 3) hex = hex.split('').map(x => x + x).join('');
@@ -38,7 +40,6 @@ export default function QRGeneratorPro() {
   const [wifiEncryption, setWifiEncryption] = useState("WPA");
   const [emailTo, setEmailTo] = useState("");
   const [emailSubject, setEmailSubject] = useState("");
-  const [emailBody, setEmailBody] = useState("");
   const [vcardFName, setVcardFName] = useState("");
   const [vcardLName, setVcardLName] = useState("");
   const [vcardPhone, setVcardPhone] = useState("");
@@ -118,7 +119,7 @@ export default function QRGeneratorPro() {
   
   // States & Refs
   const [downloadState, setDownloadState] = useState<"idle" | "png" | "svg">("idle");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [copiedId, setCopiedId] = useState<number | null>(null);
   
@@ -151,7 +152,7 @@ export default function QRGeneratorPro() {
   const getQRValue = () => {
     if (activeTab === "url") return dyn && dyn.forUrl === url ? dyn.shortUrl : (url || "https://example.com");
     if (activeTab === "wifi") return `WIFI:T:${wifiEncryption};S:${wifiSsid};P:${wifiPassword};H:false;;`;
-    if (activeTab === "email") return `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    if (activeTab === "email") return `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}`;
     if (activeTab === "vcard") {
       return `BEGIN:VCARD\nVERSION:3.0\nN:${vcardLName};${vcardFName};;;\nFN:${vcardFName} ${vcardLName}\nORG:${vcardCompany}\nTITLE:${vcardJob}\nTEL;TYPE=WORK,VOICE:${vcardPhone}\nEND:VCARD`;
     }
@@ -209,7 +210,7 @@ export default function QRGeneratorPro() {
     }, 400);
 
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
-  }, [url, wifiSsid, wifiPassword, wifiEncryption, emailTo, emailSubject, emailBody, vcardFName, vcardLName, vcardPhone, vcardCompany, vcardJob, activeTab, fgColor, bgColor, logo, qrStyle, validationError, dyn]);
+  }, [url, wifiSsid, wifiPassword, wifiEncryption, emailTo, emailSubject, vcardFName, vcardLName, vcardPhone, vcardCompany, vcardJob, activeTab, fgColor, bgColor, logo, qrStyle, validationError, dyn]);
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -244,7 +245,7 @@ export default function QRGeneratorPro() {
     setTimeout(() => setDownloadState("idle"), 2500);
   };
 
-  const restoreHistoryItem = (item: any) => {
+  const restoreHistoryItem = (item: HistoryItem) => {
     setActiveTab(item.tab);
     if (item.tab === "url") setUrl(item.title);
     if (item.tab === "wifi") setWifiSsid(item.title);
@@ -518,7 +519,7 @@ export default function QRGeneratorPro() {
                     {["square", "dots", "rounded"].map((style) => (
                       <button 
                         key={style} 
-                        onClick={() => setQrStyle(style as any)} 
+                        onClick={() => setQrStyle(style as DotType)} 
                         className="py-2 text-xs font-medium rounded-lg capitalize transition-all duration-300 active:scale-95"
                         style={qrStyle === style
                           ? { background: "var(--accent)", color: "var(--accent-contrast)", boxShadow: "0 2px 8px var(--accent-glow)" }
