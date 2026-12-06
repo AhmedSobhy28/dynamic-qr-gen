@@ -307,7 +307,8 @@ export default function QRGeneratorPro() {
       </button>
 
       <div className="min-h-screen text-[var(--text-secondary)] flex justify-center p-4 md:p-8 font-body transition-colors duration-300">
-        <div className="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="max-w-[1200px] w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div>
@@ -649,21 +650,22 @@ export default function QRGeneratorPro() {
             </div>
           </div>
 
-          <div className="col-span-1 lg:col-span-12 flex flex-col items-center justify-center mt-12 pt-10 border-t" style={{ borderColor: "var(--panel-border)" }}>
-            <a 
-              href="https://ahmedsobhy28.github.io/portfolio/"
-              className="footer-link group relative flex items-center justify-center gap-3 px-8 py-4 rounded-2xl border backdrop-blur-md font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase transition-all duration-300 overflow-hidden hover:-translate-y-1 active:translate-y-0 active:scale-95"
-              style={{ background: "var(--panel)", borderColor: "var(--accent-border)", color: "var(--accent)", boxShadow: "0 0 15px var(--accent-glow)" }}
-            >
-              <span className="footer-link-sheen absolute inset-0" aria-hidden="true" />
-              <ArrowLeft className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:-translate-x-1.5" />
-              <span className="relative z-10">Terminate Session & Return to Root</span>
-            </a>
-            <p className="mt-8 font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-center" style={{ color: "var(--text-muted)" }}>
-              Engineered by Ahmed Sobhy // Web Developer & Architect
-            </p>
-          </div>
+        </div>
 
+        <div className="flex flex-col items-center justify-center mt-12 pt-10 border-t" style={{ borderColor: "var(--panel-border)" }}>
+          <a 
+            href="https://ahmedsobhy28.github.io/portfolio/"
+            className="footer-link group relative flex items-center justify-center gap-3 px-8 py-4 rounded-2xl border backdrop-blur-md font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase transition-all duration-300 overflow-hidden hover:-translate-y-1 active:translate-y-0 active:scale-95"
+            style={{ background: "var(--panel)", borderColor: "var(--accent-border)", color: "var(--accent)", boxShadow: "0 0 15px var(--accent-glow)" }}
+          >
+            <span className="footer-link-sheen absolute inset-0" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:-translate-x-1.5" />
+            <span className="relative z-10">Terminate Session & Return to Root</span>
+          </a>
+          <p className="mt-8 font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-center" style={{ color: "var(--text-muted)" }}>
+            Engineered by Ahmed Sobhy // Web Developer & Architect
+          </p>
+        </div>
         </div>
       </div>
     </>
